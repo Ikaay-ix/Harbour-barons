@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harbour Barons</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2312425c'/><path d='M13 8h6l3 18H10z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>Harbour Barons</b><span id="timer"></span><span id="status">Offline</span></header>
+<section id="home" class="card" hidden><p>Buy the port, one quay at a time. 2–6 players.</p><button id="create">Create game</button></section>
+<section id="lobby" class="card" hidden>
+  <button id="copy">Copy invite link</button>
+  <div id="join"><input id="name" maxlength="16" placeholder="Nickname"><select id="token" aria-label="Token"></select><select id="color" aria-label="Colour"></select><button id="joinBtn">Join</button></div>
+  <ul id="seats"></ul>
+  <div id="hostbox"><select id="minutes" aria-label="Game time limit"><option value="0">No time limit</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select><button id="start">Start game</button></div>
+</section>
+<main id="game" hidden>
+  <div id="zoom"><div id="board">
+    <div id="centre">
+      <svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="50" cy="32" r="30" fill="#bfe3ee"/><path d="M44 20h12l5 34H39z" fill="#fff" stroke="#12425c"/><path d="M42 33h16l1 7H41z" fill="#d8433b"/><path d="M43 12h14v8H43z" fill="#f4d03f" stroke="#12425c"/><path d="M57 15l30-9v18zM43 15L13 6v18z" fill="#f4d03f" opacity=".5"/><path d="M15 56q9-8 18 0t18 0 18 0 17 0v8H15z" fill="#12425c"/></svg>
+      <div id="dice"><i></i><i></i></div><p id="cardtext"></p>
+    </div>
+    <div id="pieces"></div>
+  </div></div>
+  <aside id="side">
+    <button id="close">Close</button>
+    <div data-tab="players"></div>
+    <div data-tab="props"></div>
+    <div data-tab="log"></div>
+    <div data-tab="chat"><div id="msgs"></div><form id="chatform"><input id="msg" maxlength="200" placeholder="Message" aria-label="Message"><button>Send</button></form></div>
+  </aside>
+  <footer id="bar"><div id="prompt"></div><div id="actions"></div>
+    <nav><button data-open="players">Players</button><button data-open="props">Property</button><button data-open="log">Log</button><button data-open="chat">Chat</button></nav></footer>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="alert"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
